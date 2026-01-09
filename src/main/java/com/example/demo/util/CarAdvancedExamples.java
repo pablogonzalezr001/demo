@@ -217,5 +217,14 @@ public class CarAdvancedExamples {
                     });
                 });
 
+                // -----------------------------------------------------------
+                // 8. TreeMap ordenado descendente alfabéticamente por marca
+                // -----------------------------------------------------------
+                System.out.println("\n--- REVERSED SORTED GROUPING: Cars grouped by make using TreeMap in reverse order ---");
+                Map<String, List<Car>> reversedSortedGroupByMake = new TreeMap<>(Comparator.reverseOrder());
+                reversedSortedGroupByMake.putAll(manualGroupByMake);
+                System.out.println("\nCars grouped by make (reversed sorted):");
+
+
             }
 }
