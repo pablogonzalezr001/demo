@@ -1,4 +1,4 @@
-package com.example.demo.util.exercise01;
+package com.example.demo.streams.exercise01;
 
 import java.util.List;
 import java.util.function.Predicate;

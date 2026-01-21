@@ -1,4 +1,4 @@
-package com.example.demo.util;
+package com.example.demo.streams;
 
 import java.util.List;
 

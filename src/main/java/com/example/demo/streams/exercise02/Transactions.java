@@ -1,11 +1,10 @@
-package com.example.demo.util.exercise02;
+package com.example.demo.streams.exercise02;
 
 import com.example.demo.dto.PendingTransaction;
 import com.example.demo.dto.ProcessedTransaction;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Transactions {

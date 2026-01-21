@@ -1,4 +1,4 @@
-package com.example.demo.util.exercise02;
+package com.example.demo.streams.exercise02;
 
 import com.example.demo.dto.Product;
 import com.example.demo.dto.Stock;

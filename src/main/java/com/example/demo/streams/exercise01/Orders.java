@@ -1,4 +1,4 @@
-package com.example.demo.util.exercise01;
+package com.example.demo.streams.exercise01;
 
 import com.example.demo.dto.PendingOrder;
 import com.example.demo.dto.ProcessedOrder;
@@ -20,9 +20,6 @@ public class Orders {
             "IN_PROGRESS"
     );
 
-    static List<String> getAllStatuses = allStatuses.stream()
-            .filter(allowedStatuses::contains)
-            .toList();
 
     public static Stream<PendingOrder> getPendingOrders(Stream<PendingOrder> pendingOrders,
                                                         Stream<ProcessedOrder> processedOrders) {

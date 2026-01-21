@@ -1,10 +1,9 @@
-package com.example.demo.util;
+package com.example.demo.streams;
 
 import com.example.demo.interfaces.CarFilter;
 import com.example.demo.records.Car;
 import java.util.*;
 
-import java.util.function.*;
 import java.util.stream.Collectors;
 
 

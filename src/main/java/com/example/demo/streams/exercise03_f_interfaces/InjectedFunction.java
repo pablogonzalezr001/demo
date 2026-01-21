@@ -1,4 +1,4 @@
-package com.example.demo.util.exercise03_f_interfaces;
+package com.example.demo.streams.exercise03_f_interfaces;
 
 import java.util.function.Function;
 import java.util.stream.Stream;
