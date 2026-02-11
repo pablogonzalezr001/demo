@@ -2,23 +2,38 @@ package com.example.demo.streams.exercise01;
 
 import com.example.demo.dto.Payment;
 
+import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Payments {
 
+    private static Boolean isActive(List<Predicate<String>> validations, Payment payment) {
+        Predicate<String> result = validations.stream().reduce(r -> true, Predicate::and);
+
+        return result.test(payment.status());
+    }
+
     static Stream<String> duplicatedPaymentReferences(
             Stream<Payment> payments
     ) {
 
-        Map<String, Long> paymentsDone = payments.collect(Collectors.groupingBy(
+        List<Predicate<String>> validations = List.of( value -> !"CANCELLED".equals(value));
+
+        Map<String, Long> paymentsDone = payments
+                //.filter(p -> !"CANCELLED".equals(p.status()))
+                .filter(payment -> isActive(validations, payment))
+                .toList()
+                .stream()
+                .collect(Collectors.groupingBy(
                 Payment::reference,
                 java.util.stream.Collectors.counting()
         ));
 
         return paymentsDone.entrySet().stream()
-                .filter(entry -> entry.getValue() > 1 && !"CANCELLED".equals(entry.getKey()))
+                .filter(entry -> entry.getValue() > 1)
                 .toList()
                 .stream()
                 .map(Map.Entry::getKey);

@@ -6,6 +6,7 @@ import com.example.demo.dto.ProcessedOrder;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public class Orders {
@@ -20,13 +21,25 @@ public class Orders {
             "IN_PROGRESS"
     );
 
+    private static boolean validaStatus(List<Predicate<ProcessedOrder>> validations,
+                                        ProcessedOrder processedOrder) {
+        Predicate<ProcessedOrder> r =  validations.
+                stream().
+                reduce(t -> true, Predicate::and);
+
+        return r.test(processedOrder);
+    }
 
     public static Stream<PendingOrder> getPendingOrders(Stream<PendingOrder> pendingOrders,
                                                         Stream<ProcessedOrder> processedOrders) {
+        List<Predicate<ProcessedOrder>> predicates = List.of(s -> s.getStatus().isPresent()
+        , s ->  pendingStatuses.contains(s.getStatus().orElse("COMPLETED"))
+        );
 
         List<ProcessedOrder> noCompletedOrders = processedOrders
                 .filter(Objects::nonNull)
-                .filter(order -> order.getStatus().isPresent() && pendingStatuses.contains(order.getStatus().get()))
+                .filter(order -> validaStatus(predicates, order))
+                //.filter(order -> order.getStatus().isPresent() && pendingStatuses.contains(order.getStatus().get()))
                 //.filter(order -> order.getStatus().isPresent() && !order.getStatus().get().equals("COMPLETED"))
                 .toList();
 
